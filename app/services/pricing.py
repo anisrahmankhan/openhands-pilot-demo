@@ -63,8 +63,8 @@ def calculate_shipping() -> Decimal:
 def calculate_totals(lines: list[PricedLine]) -> OrderTotals:
     """Full price breakdown for a set of line items."""
     subtotal = calculate_subtotal(lines)
+    discount = calculate_discount(subtotal)
     shipping = calculate_shipping()
-    discount = calculate_discount(subtotal + shipping)
     return OrderTotals(
         subtotal=subtotal,
         discount=discount,
