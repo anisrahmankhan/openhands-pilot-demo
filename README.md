@@ -292,7 +292,7 @@ pytest -v         # verbose
 pytest tests/test_calculations.py   # one module
 ```
 
-The suite contains 74 tests and covers:
+The suite contains 81 tests and covers:
 
 - **Order calculations** (`test_calculations.py`) — line totals, subtotal, 10% discount, fixed
   shipping, final total, half-up rounding, empty carts and invalid inputs.

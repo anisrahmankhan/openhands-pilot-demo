@@ -119,9 +119,11 @@ def test_discount_never_includes_shipping(
     assert totals.discount == Decimal(discount)
     assert totals.shipping == SHIPPING_FEE
     assert totals.total == Decimal(total)
+    assert totals.discount == calculate_discount(totals.subtotal)
+    assert totals.total == totals.subtotal - totals.discount + totals.shipping
 
 
-def test_shipping_fee_is_unaffected_by_cart_size() -> None:
+def test_discount_scales_with_cart_while_shipping_stays_fixed() -> None:
     small = calculate_totals([Line("100.00", 1)])
     large = calculate_totals([Line("5000.00", 4)])
 
