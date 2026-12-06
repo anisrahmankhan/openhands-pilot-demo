@@ -37,9 +37,9 @@ def test_create_order_returns_computed_totals(client: TestClient) -> None:
     assert body["status"] == "PENDING"
     assert len(body["items"]) == 2
     assert body["subtotal"] == 5250.0
-    assert body["discount"] == 530.0
+    assert body["discount"] == 525.0
     assert body["shipping"] == 50.0
-    assert body["total"] == 4770.0
+    assert body["total"] == 4775.0
 
 
 def test_create_order_returns_line_totals(client: TestClient) -> None:
@@ -188,8 +188,25 @@ def test_add_multiple_items_recalculates_totals(client: TestClient) -> None:
     body = response.json()
     assert len(body["items"]) == 4
     assert body["subtotal"] == 7748.50
-    assert body["discount"] == 779.85
-    assert body["total"] == 7018.65
+    assert body["discount"] == 774.85
+    assert body["total"] == 7023.65
+
+
+def test_order_totals_do_not_discount_shipping(client: TestClient) -> None:
+    body = create_order(
+        client,
+        {
+            "customer_name": "Rounding Check",
+            "items": [
+                {"product_name": "Single Item", "unit_price": 999.99, "quantity": 1}
+            ],
+        },
+    )
+
+    assert body["subtotal"] == 999.99
+    assert body["discount"] == 100.00
+    assert body["shipping"] == 50.00
+    assert body["total"] == 949.99
 
 
 def test_add_items_to_missing_order_returns_404(client: TestClient) -> None:
